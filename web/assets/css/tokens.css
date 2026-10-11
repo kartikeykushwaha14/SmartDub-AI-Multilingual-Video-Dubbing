@@ -1,0 +1,37 @@
+/* Design tokens — colours, spacing, radii. Light by default, dark via OS setting or [data-theme]. */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f8;
+  --border: #e3e6f0;
+  --text: #1b2033;
+  --muted: #5d6580;
+  --accent: #4f46e5;
+  --accent-ink: #ffffff;
+  --accent-soft: #eceafd;
+  --ok: #138a52;
+  --ok-soft: #e2f6ec;
+  --warn: #b25e09;
+  --warn-soft: #fff3e0;
+  --bad: #c62839;
+  --bad-soft: #fde8ea;
+  --shadow: 0 1px 2px rgba(20, 24, 50, .06), 0 6px 20px rgba(20, 24, 50, .06);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1220; --surface: #171b2e; --surface-2: #1e2339; --border: #2a3050;
+    --text: #e8ebf7; --muted: #9aa3c4; --accent: #7c75ff; --accent-ink: #0f1220; --accent-soft: #25264a;
+    --ok: #4fd18f; --ok-soft: #12302a; --warn: #f0b05a; --warn-soft: #33260f;
+    --bad: #ff7b88; --bad-soft: #3a1820; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1220; --surface: #171b2e; --surface-2: #1e2339; --border: #2a3050;
+  --text: #e8ebf7; --muted: #9aa3c4; --accent: #7c75ff; --accent-ink: #0f1220; --accent-soft: #25264a;
+  --ok: #4fd18f; --ok-soft: #12302a; --warn: #f0b05a; --warn-soft: #33260f;
+  --bad: #ff7b88; --bad-soft: #3a1820; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+}

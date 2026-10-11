@@ -1,0 +1,102 @@
+[project]
+name = "SmartDub-dubbing"
+version = "0.5.6"
+description = "Standalone browser-based Video Dubbing studio, extracted from SmartDub"
+readme = "README.md"
+# Derived from SmartDub (https://github.com/debpalash/SmartDub), AGPL-3.0-only.
+# The bundled omnivoice/ TTS package (Han Zhu / Xiaomi Corp.) remains Apache-2.0.
+license = "AGPL-3.0-only"
+requires-python = ">=3.11"
+authors = [{name = "Palash Debnath and SmartDub contributors"}]
+dependencies = [
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "transformers>=5.10.0",
+    "accelerate",
+    "pydub",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "soundfile",
+    "pillow>=12.1.0",
+    "psutil>=7.2.2",
+    # whisperx / faster-whisper import pkg_resources (dropped in setuptools 80+).
+    "setuptools>=75,<80",
+    "pyannote-audio>=3.3.2,<4.0",
+    "pedalboard>=0.9.14,<0.9.21",
+    "whisperx>=3.1.0",
+    "faster-whisper>=1.0.0",
+    "demucs>=4.0.1",
+    "yt-dlp>=2026.7.4",
+    "imageio-ffmpeg>=0.6.0",
+    "audioseal>=0.1.3",
+    "alembic>=1.16",
+    "argostranslate>=1.9.0",
+    "deep-translator",
+    "nltk",
+    "num2words>=0.5.14",
+    "sherpa-onnx>=1.13.3",
+    "sherpa-onnx-core>=1.13.3",
+    "fastapi<0.137",
+    "scalar-fastapi",
+    "uvicorn",
+    "python-multipart>=0.0.31",
+    "websockets",
+    "python-dotenv",
+    "pyyaml",
+    "cryptography>=41",
+    "openai>=1.40",
+    "litellm>=1.103.0,<2",
+    "httpx>=0.28.1",
+    "boto3>=1.40",
+    "google-auth>=2.29,<3",
+    "huggingface_hub>=1.7",
+    "hf-xet>=1.1",
+    "socksio>=1.0",
+    "truststore>=0.9",
+    "grpcio>=1.60",
+    "protobuf>=5.29.6",
+    "lightning>=2.6.6",
+    "pytorch-lightning>=2.6.6",
+    "nvidia-ml-py>=13.0",
+    "omegaconf",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.0.3", "pytest-asyncio>=1.3.0", "httpx>=0.28.1"]
+
+[tool.uv.sources]
+# CUDA 12.8 builds on Linux/Windows x86_64. On a machine without an NVIDIA GPU
+# (or without access to download.pytorch.org) run `uv sync --no-sources`, or
+# `pip install .`, to use the default PyPI torch wheels instead.
+torch = [{ index = "pytorch-cuda", marker = "platform_machine != 'aarch64' and platform_machine != 'arm64' and (sys_platform == 'linux' or sys_platform == 'win32')" }]
+torchaudio = [{ index = "pytorch-cuda", marker = "platform_machine != 'aarch64' and platform_machine != 'arm64' and (sys_platform == 'linux' or sys_platform == 'win32')" }]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv]
+constraint-dependencies = [
+    "mako>=1.3.12",
+    "msgpack>=1.2.1",
+    "pillow>=12.3.0",
+    "pydantic-settings>=2.14.2",
+    "pygments>=2.20.0",
+    "starlette>=1.3.1",
+    "torch==2.8.0",
+    "torchaudio==2.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["omnivoice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["backend", "."]

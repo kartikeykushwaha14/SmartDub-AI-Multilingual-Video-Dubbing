@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'">
+  <title>Dubbing Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="/assets/img/favicon.svg" alt="" width="28" height="28"> <span id="appName">Dubbing Studio</span></div>
+    <span class="muted" id="jobTitle"></span>
+    <div class="spacer"></div>
+    <div class="chips" id="chips" aria-label="System status"></div>
+    <button class="btn small" id="modelsBtn" type="button">Models</button>
+    <button class="btn small ghost" id="themeBtn" type="button" aria-label="Change colour theme" title="Change colour theme">🌓</button>
+  </header>
+
+  <div class="shell no-aside" id="shell">
+    <nav class="steps" aria-label="Progress"><ol id="stepList"></ol></nav>
+    <main class="stage" id="stage" tabindex="-1"></main>
+    <aside class="aside preview" id="aside" hidden></aside>
+  </div>
+
+  <footer class="footer">
+    Dubbing Studio · free software under AGPL-3.0 ·
+    <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">Source code</a> ·
+    <a href="/docs" target="_blank" rel="noopener">API</a>
+  </footer>
+
+  <dialog id="modelsDialog" aria-labelledby="mdTitle">
+    <div class="head"><h2 id="mdTitle">Models</h2><button class="btn small" type="button" id="mdClose">Close</button></div>
+    <div id="modelsBody"></div>
+  </dialog>
+
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <form method="dialog" id="authForm" class="stack">
+      <h2 id="authTitle">This server needs an access key</h2>
+      <p class="muted">Enter the <code>OMNIVOICE_API_KEY</code> configured on the server. It is exchanged for a session cookie and never stored in the page.</p>
+      <input type="password" id="authKey" autocomplete="current-password" placeholder="Access key" aria-label="Access key">
+      <p id="authErr" class="hidden" style="color:var(--bad)">That key was not accepted.</p>
+      <div class="actions"><button class="btn primary" value="ok">Sign in</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
