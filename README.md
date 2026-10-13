@@ -465,7 +465,7 @@ Other voice options: **Default voice**, saved voices (profiles that already exis
 
 | Original (English) | Dubbed (Hindi) |
 |---|---|
-| [▶ original-en.mp4](samples/en-to-hi/original-en.mp4) | [▶ dubbed-hi.mp4](samples/en-to-hi/dubbed-hi.mp4) |
+| [▶ original-en.mp4](original-en.mp4) | [▶ dubbed-hi.mp4](dubbed-hi.mp4) |
 
 - **Language pair:** English (`en`) → Hindi (`hi`); both are in the app's language lists.
 - **To make the same kind of dub:** Step 1 spoken language **English** → Step 3 *Dub into* **Hindi** → Step 4 pick a voice and timing mode → Step 5 export **MP4**.
