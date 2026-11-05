@@ -463,9 +463,31 @@ Other voice options: **Default voice**, saved voices (profiles that already exis
 
 ## 🎬 Sample: English → Hindi
 
-| Original (English) | Dubbed (Hindi) |
-|---|---|
-| [▶ original-en.mp4](original-en.mp4) | [▶ dubbed-hi.mp4](dubbed-hi.mp4) |
+<!--
+  GitHub does NOT play a video that sits in the repo folder; it needs an uploaded copy. To activate the players:
+  1. bash samples/compress-for-github.sh yourvideo.mp4     (H.264, under ~10 MB)
+  2. On GitHub: edit this README, drag the MP4 into the editor -> it inserts a github.com/user-attachments/assets/<id> URL
+  3. Paste each URL into the matching src="" below (replace PASTE-...-ID-HERE). Full steps: samples/README.md
+-->
+<table>
+<tr>
+<th width="50%">Original — English</th>
+<th width="50%">Dubbed — Hindi</th>
+</tr>
+<tr>
+<td><video src="https://github.com/user-attachments/assets/PASTE-ORIGINAL-ID-HERE" controls muted playsinline width="100%"></video></td>
+<td><video src="https://github.com/user-attachments/assets/PASTE-DUBBED-ID-HERE" controls playsinline width="100%"></video></td>
+</tr>
+</table>
+
+Player not showing? Download the files: [original-en.mp4](samples/en-to-hi/original-en.mp4) · [dubbed-hi.mp4](samples/en-to-hi/dubbed-hi.mp4)
+
+- **Language pair:** English (`en`) → Hindi (`hi`); both are in the app's language lists.
+- **To make the same kind of dub:** Step 1 spoken language **English** → Step 3 *Dub into* **Hindi** → Step 4 pick a voice and timing mode → Step 5 export **MP4**.
+- **Add or replace the sample, shrink the video, record how it was made:** see [`samples/README.md`](samples/README.md).
+
+---|---|
+| [▶ original-en.mp4](samples/en-to-hi/original-en.mp4) | [▶ dubbed-hi.mp4](samples/en-to-hi/dubbed-hi.mp4) |
 
 - **Language pair:** English (`en`) → Hindi (`hi`); both are in the app's language lists.
 - **To make the same kind of dub:** Step 1 spoken language **English** → Step 3 *Dub into* **Hindi** → Step 4 pick a voice and timing mode → Step 5 export **MP4**.
@@ -552,7 +574,7 @@ dubbing-studio/
 │   └─ services/ · engines/ · core/ · schemas/ · utils/ · worker/
 │
 ├─ omnivoice/               voice-model code (Apache-2.0)
-├─ samples/                 English → Hindi example + preview script
+├─ samples/                 English → Hindi example + compress / preview scripts
 ├─ tests/                   test_export_stage.py + fixtures
 └─ legal/                   NOTICE.md · UPSTREAM-LICENSE-NOTICE.md
 ```
