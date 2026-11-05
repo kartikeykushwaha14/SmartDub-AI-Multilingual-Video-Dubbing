@@ -742,4 +742,4 @@ Docker image · a benchmark script that records the metrics above · verified Hi
 
 ---
 
-*Derived from [VoiceStudio](https://github.com/debpalash/VoiceStudio) by Palash Debnath and contributors (AGPL-3.0).*
+*Inspire from [VoiceStudio](https://github.com/debpalash/VoiceStudio) by Palash Debnath and contributors (AGPL-3.0).*
